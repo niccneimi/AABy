@@ -1,0 +1,12 @@
+.git
+.venv
+data
+__pycache__
+.pytest_cache
+.env
+*.egg-info
+.coverage
+coverage.xml
+artifacts
+scripts
+tests

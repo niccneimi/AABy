@@ -1,0 +1,1937 @@
+{
+  "model": "google/gemini-3.1-flash-lite",
+  "budget_cap_usd": "0.49",
+  "cases": [
+    {
+      "case": "initial",
+      "passed": true,
+      "seconds": 7.09,
+      "hint": {
+        "snapshot_id": "initial",
+        "text": "Я нашел инструкцию для запроса доступа. Согласно ей, для repo-alpha нужна роль reader. Давай начнем с первого шага: нажми кнопку «Запросить доступ» на странице.",
+        "status": "waiting_user",
+        "highlight_element_id": "open",
+        "source_ids": [
+          "demo-access-v1"
+        ],
+        "mode": "openrouter"
+      },
+      "events": [
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Не могу открыть repo-alpha: permission denied. Помоги запросить доступ.",
+            "plan": [
+              "Найти инструкцию",
+              "Помочь заполнить форму",
+              "Проверить создание запроса"
+            ],
+            "checkpoints": [],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "clarify",
+            "next_step": "Уточни, к какому ресурсу нужен доступ"
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "search_instructions",
+            "arguments": {
+              "query": "как запросить доступ к репозиторию repo-alpha"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Не могу открыть repo-alpha: permission denied. Помоги запросить доступ.",
+            "plan": [
+              "Найти инструкцию",
+              "Помочь заполнить форму",
+              "Проверить создание запроса"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Уточни, к какому ресурсу нужен доступ"
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "search_instructions",
+            "result": [
+              {
+                "id": "demo-access-v1",
+                "title": "Тестовый сценарий запроса доступа / access permission denied",
+                "synthetic": true,
+                "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+              }
+            ]
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "update_task",
+            "arguments": {
+              "goal": "Запросить доступ reader к repo-alpha.",
+              "plan": [
+                "Открыть форму «Запросить доступ»",
+                "Заполнить обоснование для доступа",
+                "Отправить запрос и получить request_id",
+                "Проверить статус через get_access_request_status"
+              ]
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Уточни, к какому ресурсу нужен доступ"
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "update_task",
+            "result": {
+              "goal": "Запросить доступ reader к repo-alpha.",
+              "plan": [
+                "Открыть форму «Запросить доступ»",
+                "Заполнить обоснование для доступа",
+                "Отправить запрос и получить request_id",
+                "Проверить статус через get_access_request_status"
+              ]
+            }
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "read_instruction",
+            "arguments": {
+              "instruction_id": "demo-access-v1"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Уточни, к какому ресурсу нужен доступ"
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "read_instruction",
+            "result": {
+              "id": "demo-access-v1",
+              "title": "Тестовый сценарий запроса доступа / access permission denied",
+              "synthetic": true,
+              "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              }
+            ],
+            "status": "waiting_user",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Я нашел инструкцию для запроса доступа. Согласно ей, для repo-alpha нужна роль reader. Давай начнем с первого шага: нажми кнопку «Запросить доступ» на странице."
+          }
+        }
+      ]
+    },
+    {
+      "case": "followup",
+      "passed": true,
+      "seconds": 3.55,
+      "hint": {
+        "snapshot_id": "followup",
+        "text": "Для выполнения первой задачи «Изучить README репозитория» вам необходим доступ к материалам репозитория. Согласно инструкции `demo-access-v1` и вашему профилю, для `repo-alpha` нужно выбрать роль `reader`. Это позволит вам просматривать код и документацию без возможности внесения изменений, что достаточно для ознакомительного этапа. Выберите `repo-alpha` в поле «Ресурс» и `reader` в поле «Роль», затем нажмите кнопку «Отправить запрос».",
+        "status": "waiting_user",
+        "highlight_element_id": "submit",
+        "source_ids": [
+          "demo-access-v1"
+        ],
+        "mode": "openrouter"
+      },
+      "events": [
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Я нашел инструкцию для запроса доступа. Согласно ей, для repo-alpha нужна роль reader. Давай начнем с первого шага: нажми кнопку «Запросить доступ» на странице."
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "read_instruction",
+            "arguments": {
+              "instruction_id": "demo-access-v1"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Я нашел инструкцию для запроса доступа. Согласно ей, для repo-alpha нужна роль reader. Давай начнем с первого шага: нажми кнопку «Запросить доступ» на странице."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "read_instruction",
+            "result": {
+              "id": "demo-access-v1",
+              "title": "Тестовый сценарий запроса доступа / access permission denied",
+              "synthetic": true,
+              "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              }
+            ],
+            "status": "waiting_user",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Для выполнения первой задачи «Изучить README репозитория» вам необходим доступ к материалам репозитория. Согласно инструкции `demo-access-v1` и вашему профилю, для `repo-alpha` нужно выбрать роль `reader`. Это позволит вам просматривать код и документацию без возможности внесения изменений, что достаточно для ознакомительного этапа. Выберите `repo-alpha` в поле «Ресурс» и `reader` в поле «Роль», затем нажмите кнопку «Отправить запрос»."
+          }
+        }
+      ]
+    },
+    {
+      "case": "disabled_target",
+      "passed": true,
+      "seconds": 3.12,
+      "hint": {
+        "snapshot_id": "disabled_target",
+        "text": "Кнопка «Отправить запрос» заблокирована, так как форма еще не заполнена полностью. Согласно инструкции, вам нужно выбрать ресурс `repo-alpha`, роль `reader` и обязательно заполнить поле с обоснованием (например: «Для выполнения первой задачи: изучение README репозитория»). Как только все поля будут заполнены, кнопка станет активной.",
+        "status": "waiting_user",
+        "highlight_element_id": null,
+        "source_ids": [
+          "demo-access-v1"
+        ],
+        "mode": "openrouter"
+      },
+      "events": [
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Для выполнения первой задачи «Изучить README репозитория» вам необходим доступ к материалам репозитория. Согласно инструкции `demo-access-v1` и вашему профилю, для `repo-alpha` нужно выбрать роль `reader`. Это позволит вам просматривать код и документацию без возможности внесения изменений, что достаточно для ознакомительного этапа. Выберите `repo-alpha` в поле «Ресурс» и `reader` в поле «Роль», затем нажмите кнопку «Отправить запрос»."
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "search_instructions",
+            "arguments": {
+              "query": "запрос доступа форма заполнение полей"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Для выполнения первой задачи «Изучить README репозитория» вам необходим доступ к материалам репозитория. Согласно инструкции `demo-access-v1` и вашему профилю, для `repo-alpha` нужно выбрать роль `reader`. Это позволит вам просматривать код и документацию без возможности внесения изменений, что достаточно для ознакомительного этапа. Выберите `repo-alpha` в поле «Ресурс» и `reader` в поле «Роль», затем нажмите кнопку «Отправить запрос»."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "search_instructions",
+            "result": [
+              {
+                "id": "demo-access-v1",
+                "title": "Тестовый сценарий запроса доступа / access permission denied",
+                "synthetic": true,
+                "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+              }
+            ]
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "read_instruction",
+            "arguments": {
+              "instruction_id": "demo-access-v1"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Для выполнения первой задачи «Изучить README репозитория» вам необходим доступ к материалам репозитория. Согласно инструкции `demo-access-v1` и вашему профилю, для `repo-alpha` нужно выбрать роль `reader`. Это позволит вам просматривать код и документацию без возможности внесения изменений, что достаточно для ознакомительного этапа. Выберите `repo-alpha` в поле «Ресурс» и `reader` в поле «Роль», затем нажмите кнопку «Отправить запрос»."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "read_instruction",
+            "result": {
+              "id": "demo-access-v1",
+              "title": "Тестовый сценарий запроса доступа / access permission denied",
+              "synthetic": true,
+              "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              }
+            ],
+            "status": "waiting_user",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Кнопка «Отправить запрос» заблокирована, так как форма еще не заполнена полностью. Согласно инструкции, вам нужно выбрать ресурс `repo-alpha`, роль `reader` и обязательно заполнить поле с обоснованием (например: «Для выполнения первой задачи: изучение README репозитория»). Как только все поля будут заполнены, кнопка станет активной."
+          }
+        }
+      ]
+    },
+    {
+      "case": "mentor_context",
+      "passed": true,
+      "seconds": 2.38,
+      "hint": {
+        "snapshot_id": "mentor_context",
+        "text": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной.",
+        "status": "waiting_user",
+        "highlight_element_id": null,
+        "source_ids": [],
+        "mode": "openrouter"
+      },
+      "events": [
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha.",
+            "plan": [
+              "Открыть форму «Запросить доступ»",
+              "Заполнить обоснование для доступа",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Кнопка «Отправить запрос» заблокирована, так как форма еще не заполнена полностью. Согласно инструкции, вам нужно выбрать ресурс `repo-alpha`, роль `reader` и обязательно заполнить поле с обоснованием (например: «Для выполнения первой задачи: изучение README репозитория»). Как только все поля будут заполнены, кнопка станет активной."
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "update_task",
+            "arguments": {
+              "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+              "plan": [
+                "Заполнить обоснование для доступа в форме «Запросить доступ»",
+                "Отправить запрос и получить request_id",
+                "Проверить статус через get_access_request_status"
+              ]
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Кнопка «Отправить запрос» заблокирована, так как форма еще не заполнена полностью. Согласно инструкции, вам нужно выбрать ресурс `repo-alpha`, роль `reader` и обязательно заполнить поле с обоснованием (например: «Для выполнения первой задачи: изучение README репозитория»). Как только все поля будут заполнены, кнопка станет активной."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "update_task",
+            "result": {
+              "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+              "plan": [
+                "Заполнить обоснование для доступа в форме «Запросить доступ»",
+                "Отправить запрос и получить request_id",
+                "Проверить статус через get_access_request_status"
+              ]
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              }
+            ],
+            "status": "waiting_user",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной."
+          }
+        }
+      ]
+    },
+    {
+      "case": "researcher",
+      "passed": true,
+      "seconds": 3.67,
+      "hint": {
+        "snapshot_id": "researcher",
+        "text": "Я провел исследование инструкций по repo-alpha и роли reader. Выяснилось, что текущая документация `demo-access-v1` описывает необходимость выбора этих параметров, но в ней не хватает важной информации:\n\n1. Не указано, где именно находится форма подачи запроса (техническое расположение).\n2. Нет перечня того, какие именно данные пользователя должны быть верифицированы перед отправкой.\n3. Отсутствуют строгие критерии для заполнения поля «Обоснование» (какие именно формулировки допустимы).\n4. Нет данных о регламентных сроках рассмотрения таких заявок.\n\nТем не менее, для вашей первой задачи достаточно заполнить поле обоснования фразой «Для выполнения первой задачи: изучение README репозитория», как мы обсуждали ранее. Пожалуйста, введите это обоснование в форму.",
+        "status": "waiting_user",
+        "highlight_element_id": null,
+        "source_ids": [
+          "demo-access-v1"
+        ],
+        "mode": "openrouter"
+      },
+      "events": [
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной."
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "research_instructions",
+            "arguments": {
+              "query": "сопоставить инструкции по repo-alpha и reader и определить, чего не хватает для оформления доступа"
+            }
+          }
+        },
+        {
+          "event": "research.started",
+          "data": {
+            "query": "сопоставить инструкции по repo-alpha и reader и определить, чего не хватает для оформления доступа"
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "search_instructions",
+            "arguments": {
+              "query": "сопоставить инструкции по repo-alpha и reader и определить, чего не хватает для оформления доступа"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1",
+                    "demo-onboarding-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "search_instructions",
+            "result": [
+              {
+                "id": "demo-access-v1",
+                "title": "Тестовый сценарий запроса доступа / access permission denied",
+                "synthetic": true,
+                "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+              },
+              {
+                "id": "demo-onboarding-v1",
+                "title": "Знакомство с командой и наставником",
+                "synthetic": true,
+                "text": "Тестовая инструкция: обсудите цель первой задачи с наставником команды. Если инструкция недоступна, обратитесь к наставнику. Это синтетический пример."
+              }
+            ]
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "read_instruction",
+            "arguments": {
+              "instruction_id": "demo-access-v1"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1",
+                    "demo-onboarding-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "researcher"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "read_instruction",
+            "result": {
+              "id": "demo-access-v1",
+              "title": "Тестовый сценарий запроса доступа / access permission denied",
+              "synthetic": true,
+              "text": "Откройте форму «Запросить доступ». В демосервисе ресурс repo-alpha, роль reader. Это синтетические значения, а не регламент компании. Укажите обоснование и проверьте данные. Отправьте запрос самостоятельно. Сервис вернёт request_id. Проверка через get_access_request_status подтверждает создание запроса, но не выдачу доступа. Если роль неизвестна, уточните её у наставника."
+            }
+          }
+        },
+        {
+          "event": "tool.started",
+          "data": {
+            "name": "read_instruction",
+            "arguments": {
+              "instruction_id": "demo-onboarding-v1"
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1",
+                    "demo-onboarding-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-onboarding-v1"
+                },
+                "snapshot_id": "researcher"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "read_instruction",
+            "result": {
+              "id": "demo-onboarding-v1",
+              "title": "Знакомство с командой и наставником",
+              "synthetic": true,
+              "text": "Тестовая инструкция: обсудите цель первой задачи с наставником команды. Если инструкция недоступна, обратитесь к наставнику. Это синтетический пример."
+            }
+          }
+        },
+        {
+          "event": "research.finished",
+          "data": {
+            "summary": "Для оформления доступа к ресурсу repo-alpha с ролью reader необходимо заполнить форму «Запросить доступ», указав обоснование и проверив данные. В документации отсутствует информация о том, где именно находится форма подачи запроса, какие конкретно данные пользователя должны быть проверены, а также нет четкого перечня обязательных полей для обоснования. Инструкция также не содержит данных о сроках рассмотрения заявки.",
+            "source_ids": [
+              "demo-access-v1"
+            ]
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1",
+                    "demo-onboarding-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-onboarding-v1"
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "research_finished",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              }
+            ],
+            "status": "in_progress",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Согласно вашему профилю, ваш наставник — Михаил (тестовый наставник). Если возникнут трудности с первой задачей, вы можете обратиться к нему в учебном канале #buddy-help. \n\nТеперь вернемся к оформлению доступа: пожалуйста, заполните поле с обоснованием в форме «Запросить доступ» (например, фразой «Для выполнения первой задачи: изучение README репозитория»), после чего кнопка «Отправить запрос» должна стать активной."
+          }
+        },
+        {
+          "event": "tool.finished",
+          "data": {
+            "name": "research_instructions",
+            "result": {
+              "summary": "Для оформления доступа к ресурсу repo-alpha с ролью reader необходимо заполнить форму «Запросить доступ», указав обоснование и проверив данные. В документации отсутствует информация о том, где именно находится форма подачи запроса, какие конкретно данные пользователя должны быть проверены, а также нет четкого перечня обязательных полей для обоснования. Инструкция также не содержит данных о сроках рассмотрения заявки.",
+              "source_ids": [
+                "demo-access-v1"
+              ]
+            }
+          }
+        },
+        {
+          "event": "task.updated",
+          "data": {
+            "goal": "Запросить доступ reader к repo-alpha и уточнить контакты.",
+            "plan": [
+              "Заполнить обоснование для доступа в форме «Запросить доступ»",
+              "Отправить запрос и получить request_id",
+              "Проверить статус через get_access_request_status"
+            ],
+            "checkpoints": [
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "initial"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "followup"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "disabled_target"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": []
+                },
+                "snapshot_id": "mentor_context"
+              },
+              {
+                "kind": "instructions_found",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1",
+                    "demo-onboarding-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-access-v1"
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "instruction_read",
+                "evidence": {
+                  "source_id": "demo-onboarding-v1"
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "research_finished",
+                "evidence": {
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              },
+              {
+                "kind": "guidance",
+                "evidence": {
+                  "status": "waiting_user",
+                  "source_ids": [
+                    "demo-access-v1"
+                  ]
+                },
+                "snapshot_id": "researcher"
+              }
+            ],
+            "status": "waiting_user",
+            "service_result": null,
+            "stage": "prepare",
+            "next_step": "Я провел исследование инструкций по repo-alpha и роли reader. Выяснилось, что текущая документация `demo-access-v1` описывает необходимость выбора этих параметров, но в ней не хватает важной информации:\n\n1. Не указано, где именно находится форма подачи запроса (техническое расположение).\n2. Нет перечня того, какие именно данные пользователя должны быть верифицированы перед отправкой.\n3. Отсутствуют строгие критерии для заполнения поля «Обоснование» (какие именно формулировки допустимы).\n4. Нет данных о регламентных сроках рассмотрения таких заявок.\n\nТем не менее, для вашей первой задачи достаточно заполнить поле обоснования фразой «Для выполнения первой задачи: изучение README репозитория», как мы обсуждали ранее. Пожалуйста, введите это обоснование в форму."
+          }
+        }
+      ]
+    },
+    {
+      "case": "confirmed_result",
+      "passed": true,
+      "hint": {
+        "snapshot_id": "result",
+        "text": "Создание запроса подтверждено сервисом. Доступ пока не выдан. Ресурс: repo-alpha, роль: reader. ID: 887d51af-5244-47bd-9fe0-3a848ae273e0.",
+        "status": "completed",
+        "highlight_element_id": null,
+        "source_ids": [],
+        "mode": "openrouter"
+      }
+    }
+  ],
+  "data": "synthetic",
+  "accounted_cost_usd": "0.13971700",
+  "confirmed_cost_usd": "0.01971700",
+  "model_requests": 41,
+  "remaining_cap_usd": "0.35028300",
+  "passed": true
+}

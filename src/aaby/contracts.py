@@ -36,6 +36,7 @@ class Page(Contract):
 class Turn(Contract):
     message: str = Field(min_length=1, max_length=4000)
     page: Page
+    service_request_id: str | None = Field(default=None, min_length=1, max_length=100)
 
 
 class Hint(Contract):
@@ -57,3 +58,16 @@ class ModelHint(Contract):
     status: Literal["needs_context", "waiting_user", "waiting_service"]
     highlight_element_id: str | None
     source_ids: list[str] = Field(max_length=10)
+
+
+class TaskPlan(Contract):
+    goal: str = Field(min_length=1, max_length=4000)
+    plan: list[str] = Field(min_length=1, max_length=12)
+
+
+class ServiceStatus(Contract):
+    request_id: str
+    session_id: str
+    resource: str
+    role: str
+    status: Literal["submitted", "pending", "approved", "rejected"]

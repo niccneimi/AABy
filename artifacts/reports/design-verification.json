@@ -1,0 +1,20 @@
+﻿{
+    "model_calls":  0,
+    "checked":  [
+                    "guided request flow",
+                    "highlight",
+                    "saved result",
+                    "account isolation",
+                    "collapse and expand",
+                    "responsive layout"
+                ],
+    "browser_tests":  1,
+    "failures":  0,
+    "report":  "browser-design-tests.xml",
+    "mode":  "demo",
+    "viewport_widths":  [
+                            1440,
+                            900,
+                            390
+                        ]
+}

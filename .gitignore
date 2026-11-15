@@ -6,3 +6,6 @@ __pycache__/
 coverage.xml
 data/
 .env
+/artifacts/real/
+/artifacts/presentation-preview/
+/artifacts/site-redesign/

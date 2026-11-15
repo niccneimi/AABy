@@ -52,6 +52,11 @@ def run_model(result=None, handler=None, screenshot=None):
             assert request.headers["Authorization"] == "Bearer private-key"
             if screenshot:
                 assert body["messages"][1]["content"][1]["image_url"]["url"].startswith("data:image/png;")
+            if len(body["messages"]) == 2:
+                return httpx.Response(200, json={"choices": [{"finish_reason": "tool_calls", "message": {
+                    "tool_calls": [{"id": "search-1", "type": "function", "function": {
+                        "name": "search_instructions", "arguments": '{"query":"доступ"}'}}],
+                }}]})
             return httpx.Response(200, json={"choices": [{
                 "finish_reason": "stop", "message": {"content": json.dumps(result or answer())},
             }]})

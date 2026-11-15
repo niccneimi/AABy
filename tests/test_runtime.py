@@ -99,5 +99,5 @@ def test_app_manages_runtime(monkeypatch, tmp_path):
     monkeypatch.setenv("OPENROUTER_API_KEY", "fake")
     monkeypatch.setenv("OPENROUTER_MODEL", "test/model")
     app = create_app(str(tmp_path / "db.sqlite3"))
-    assert isinstance(app.extensions["aaby_runtime"], AgentRuntime)
-    app.extensions["aaby_runtime"].close()
+    assert isinstance(app.state.runtime, AgentRuntime)
+    app.state.runtime.close()

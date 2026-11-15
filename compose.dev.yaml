@@ -1,0 +1,9 @@
+# Local visual preview: serve HTML from the checkout without rebuilding dependencies.
+# Demo is the default; an explicit process setting can restore the live model.
+services:
+  demo:
+    volumes:
+      - ./src/aaby/demo.html:/usr/local/lib/python3.12/site-packages/aaby/demo.html:ro
+  api:
+    environment:
+      AABY_AGENT_MODE: ${AABY_AGENT_MODE:-demo}

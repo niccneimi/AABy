@@ -1,0 +1,8 @@
+{
+  "budget_cap_usd": "0.49",
+  "verified_usage_delta_usd": "0.019717000",
+  "reserved_and_charged_usd": "0.13971700",
+  "confirmed_generation_cost_usd": "0.01971700",
+  "scope": "All authorized real-model CLI and Docker/browser verification in this task",
+  "within_budget": true
+}

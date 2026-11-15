@@ -1,0 +1,65 @@
+﻿name: Backend
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.lock
+      - name: Generate ephemeral database credentials
+        shell: bash
+        run: |
+          password=$(python -c 'import secrets; print(secrets.token_hex(32))')
+          echo "::add-mask::$password"
+          echo "AABY_POSTGRES_PASSWORD=$password" >> "$GITHUB_ENV"
+          echo "AABY_TEST_DATABASE_URL=postgresql+pg8000://aaby:$password@127.0.0.1:5432/aaby_test" >> "$GITHUB_ENV"
+      - name: Start isolated test database
+        shell: bash
+        env:
+          POSTGRES_PASSWORD: ${{ env.AABY_POSTGRES_PASSWORD }}
+        run: |
+          docker run -d --name aaby-ci-postgres \
+            --env POSTGRES_USER=aaby --env POSTGRES_PASSWORD --env POSTGRES_DB=aaby_test \
+            -p 127.0.0.1:5432:5432 \
+            --health-cmd "pg_isready -U aaby -d aaby_test" \
+            --health-interval 2s --health-timeout 3s --health-retries 20 postgres:17.7
+          for attempt in {1..40}; do
+            if [ "$(docker inspect --format '{{.State.Health.Status}}' aaby-ci-postgres)" = healthy ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Test database did not become healthy" >&2
+          exit 1
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install -e . --no-deps
+      - run: python -m pytest
+      - run: docker compose config --quiet
+      - name: Stop test database
+        if: always()
+        run: docker rm -f aaby-ci-postgres || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: python-coverage
+          path: coverage.xml
+  browser:
+    runs-on: windows-latest
+    env:
+      AABY_BROWSER_TESTS: '1'
+      AABY_ARTIFACTS: artifacts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.lock
+      - run: python -m pip install -e '.[browser,artifacts]'
+      - run: python -X utf8 -m pytest tests/test_browser.py --no-cov --junitxml=artifacts/reports/browser-tests.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-report
+          path: artifacts
