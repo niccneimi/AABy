@@ -1,0 +1,6 @@
+# Optional tools used to reproduce the PDF, browser capture, and video.
+reportlab==5.1.0
+imageio-ffmpeg==0.8.1
+websocket-client==1.9.2
+pillow==13.0.0
+charset-normalizer==3.5.2

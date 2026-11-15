@@ -1,0 +1,20 @@
+{
+  "python": {
+    "covered": 1039,
+    "total": 1089,
+    "percent": 95.41
+  },
+  "javascript": {
+    "covered": 180,
+    "total": 198,
+    "percent": 90.91
+  },
+  "combined": {
+    "covered": 1219,
+    "total": 1287,
+    "percent": 94.72
+  },
+  "scope": "src/aaby Python; extension JavaScript; inline demo page JavaScript. Tests, dependencies, build scripts, HTML/CSS excluded.",
+  "javascript_method": "V8 precise range counts projected to non-comment source lines",
+  "note": "Line coverage, not branch coverage; multiple statements on one line can be partially exercised."
+}

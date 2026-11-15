@@ -1,0 +1,132 @@
+{
+  "start.png": {
+    "assistant_overview": [
+      1078,
+      309.5,
+      328,
+      194.640625
+    ],
+    "assistant_next": [
+      1078,
+      642.421875,
+      328,
+      70
+    ],
+    "access": [
+      235,
+      395.609375,
+      790,
+      305.484375
+    ]
+  },
+  "guided.png": {
+    "assistant_overview": [
+      1078,
+      309.5,
+      328,
+      194.640625
+    ],
+    "assistant_next": [
+      1078,
+      622.03125,
+      328,
+      119
+    ],
+    "access": [
+      235,
+      395.609375,
+      790,
+      305.484375
+    ]
+  },
+  "guided-detail.png": {
+    "assistant_overview": [
+      1078,
+      309.5,
+      328,
+      194.640625
+    ],
+    "assistant_next": [
+      1078,
+      622.03125,
+      328,
+      119
+    ],
+    "access": [
+      235,
+      395.609375,
+      790,
+      305.484375
+    ]
+  },
+  "submitted.png": {
+    "assistant_overview": [
+      1063,
+      309.5,
+      328,
+      194.640625
+    ],
+    "assistant_next": [
+      1063,
+      622.03125,
+      328,
+      119
+    ],
+    "access": [
+      235,
+      348.609375,
+      775,
+      358.765625
+    ]
+  },
+  "confirmed.png": {
+    "assistant_overview": [
+      1063,
+      309.5,
+      328,
+      194.640625
+    ],
+    "assistant_next": [
+      1063,
+      662.8125,
+      328,
+      119
+    ],
+    "access": [
+      235,
+      348.609375,
+      775,
+      358.765625
+    ]
+  },
+  "responsive-900.png": {
+    "assistant_overview": null,
+    "assistant_next": null,
+    "access": [
+      96,
+      366.140625,
+      760,
+      305.484375
+    ]
+  },
+  "responsive-390.png": {
+    "assistant_overview": null,
+    "assistant_next": null,
+    "access": [
+      91,
+      505.078125,
+      255,
+      394.921875
+    ]
+  },
+  "last-state.png": {
+    "assistant_overview": null,
+    "assistant_next": null,
+    "access": [
+      235,
+      395.609375,
+      1176,
+      305.484375
+    ]
+  }
+}

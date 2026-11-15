@@ -1,0 +1,17 @@
+{
+  "mode": "openrouter",
+  "model": "google/gemini-3.1-flash-lite",
+  "database": "PostgreSQL 17.7 (Debian 17.7-3.pgdg13+1)",
+  "compose_project": "aaby-verification",
+  "isolated_from_main_project": true,
+  "browser_real_test_passed": true,
+  "history_and_task_survive_api_restart": true,
+  "model_calls_in_this_measurement": 0,
+  "session_creation": {
+    "samples": 20,
+    "median_ms": 9.7,
+    "p95_ms": 11.77,
+    "max_ms": 12.03
+  },
+  "note": "Local engineering measurements; no user study or productivity improvement measured."
+}

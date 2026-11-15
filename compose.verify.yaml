@@ -1,0 +1,5 @@
+# A separate project/volume for clean-environment verification. Requires Compose 2.24.4+.
+services:
+  postgres:
+    ports: !override
+      - "127.0.0.1:15432:5432"
